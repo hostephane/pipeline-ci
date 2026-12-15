@@ -1,4 +1,4 @@
-name: Run Python Job Every Minute
+name: Run Python Job Every Minute 2
 
 on:
   schedule:
