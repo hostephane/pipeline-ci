@@ -2,7 +2,7 @@ name: Run Python Job Every Minute
 
 on:
   schedule:
-    - cron: "* * * * *"
+  - cron: "* * * * *"
 
 jobs:
   run-python-job:
