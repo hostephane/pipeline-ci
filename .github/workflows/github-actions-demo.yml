@@ -1,5 +1,7 @@
-name: Run Python Job
-on: [push]
+name: Run Python Job Manual
+
+on: workflow_dispatch
+
 jobs:
   run-python-job:
     runs-on: ubuntu-latest
