@@ -1,9 +1,9 @@
-name: Unit Tests
+name: CI Checks
 
 on: [push]
 
 jobs:
-  pytest:
+  checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -12,8 +12,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install pytest
-        run: pip install pytest
+      - name: Install dependencies
+        run: pip install mypy pytest
 
-      - name: Run unit tests
+      - name: Type check with mypy
+        run: mypy .
+
+      - name: Run unit tests with pytest
         run: pytest
