@@ -1,18 +1,16 @@
-name: Run Python Job Every Minute
+name: Echo File And Upload Artifact
 
-on:
-  schedule:
-    - cron: "* * * * *"
+on: workflow_dispatch
 
 jobs:
-  run-python-job:
+  echo-and-upload:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Write file with echo
+        run: echo "bonjour depuis github actions" > resultat.txt
 
-      - uses: actions/setup-python@v5
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
         with:
-          python-version: "3.12"
-
-      - name: Run job.py
-        run: python job.py
+          name: artefact-resultat
+          path: resultat.txt
