@@ -1,8 +1,6 @@
-name: Run Python Job Every Minute
+name: Run Python Job Manual
 
-on:
-  schedule:
-    - cron: "* * * * *"
+on: workflow_dispatch
 
 jobs:
   run-python-job:
